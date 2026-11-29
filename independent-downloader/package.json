@@ -1,0 +1,30 @@
+{
+  "name": "independent-telegram-downloader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "wxt",
+    "prepare": "wxt prepare",
+    "build": "wxt build",
+    "build:fixture": "wxt build --mode fixture",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "biome lint src tests scripts wxt.config.ts vitest.config.ts playwright.config.ts",
+    "browsers:install": "node scripts/browser-tools.mjs install chromium",
+    "test:e2e": "node scripts/browser-tools.mjs test",
+    "test:review": "node scripts/browser-tools.mjs test --config experiments/preview-streaming/playwright.config.ts",
+    "verify:review": "pnpm exec biome lint experiments/preview-streaming && pnpm exec tsc --noEmit -p experiments/preview-streaming/tsconfig.json && pnpm test:review",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm build:fixture && pnpm test:e2e"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.10",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2",
+    "wxt": "0.21.5"
+  }
+}

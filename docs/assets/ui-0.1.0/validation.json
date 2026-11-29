@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-27T16:56:31.441Z",
+  "version": "0.1.0",
+  "manifestVersion": 3,
+  "unitTests": 127,
+  "fullIntegrationTests": 74,
+  "fullIntegrationStatus": "passed",
+  "referenceFilesHashCompared": 90,
+  "referenceUnchanged": true,
+  "screenshots": [
+    "manager-1440.png",
+    "manager-1024.png",
+    "manager-820.png",
+    "manager-768.png",
+    "manager-390.png",
+    "manager-320.png",
+    "manager-dark-list.png",
+    "manager-light-list.png",
+    "popup-connected.png",
+    "full-image-dialog.png",
+    "settings-validation.png",
+    "library-5000.png",
+    "downloads-completed.png",
+    "connection-banner.png",
+    "video-review-playing.png"
+  ],
+  "scope": "Synthetic authorized fixtures, real Chromium extension pages, OPFS/hash and UI checks; no Telegram account or native Windows picker test. CPU/RAM were not benchmarked."
+}

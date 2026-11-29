@@ -1,0 +1,337 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: Native hidden and reduced-motion preferences must override component presentation. */
+:where(:root) {
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color-scheme: light;
+  --bg: #f6f8fb;
+  --surface: #fff;
+  --surface-2: #f0f3f7;
+  --surface-hover: #e9eef5;
+  --text: #162132;
+  --muted: #596579;
+  --border: #dfe5ec;
+  --accent: #1b6fd5;
+  --accent-hover: #145db5;
+  --accent-soft: #e7f0fc;
+  --accent-text: #165cac;
+  --on-accent: #fff;
+  --success: #187545;
+  --success-bg: #edf8f1;
+  --danger: #b62e3c;
+  --danger-bg: #fff0f1;
+  --warning: #865813;
+  --warning-bg: #fff7e7;
+  --focus: #2879df;
+  --shadow: 0 16px 56px #142b4920;
+  --radius: 8px;
+  --duration: 150ms;
+  --control: 40px;
+}
+:where(:root[data-theme="dark"]) {
+  color-scheme: dark;
+  --bg: #101216;
+  --surface: #181c23;
+  --surface-2: #20252e;
+  --surface-hover: #292f3b;
+  --text: #e7edf5;
+  --muted: #a3aec0;
+  --border: #303744;
+  --accent: #2879df;
+  --accent-hover: #3788ee;
+  --accent-soft: #1b304a;
+  --accent-text: #9ac7ff;
+  --success: #80d6a7;
+  --success-bg: #17362a;
+  --danger: #ffabb4;
+  --danger-bg: #3b2028;
+  --warning: #efc67c;
+  --warning-bg: #362d1d;
+  --focus: #85baff;
+  --shadow: 0 20px 64px #0007;
+}
+:where(*) {
+  box-sizing: border-box;
+}
+:where(body) {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+:where(button),
+:where(input),
+:where(select) {
+  font: inherit;
+  color: inherit;
+}
+:where(button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--control);
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--duration),
+    transform var(--duration),
+    border-color var(--duration);
+}
+:where(button:hover:not(:disabled)) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+:where(button:active:not(:disabled)) {
+  transform: translateY(0);
+}
+:where(button:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+:where(button.secondary) {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+:where(button.secondary:hover:not(:disabled)) {
+  background: var(--surface-hover);
+}
+:where(button.ghost) {
+  background: transparent;
+  color: var(--muted);
+}
+:where(button.ghost:hover:not(:disabled)) {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+:where(button.icon-button) {
+  width: 40px;
+  padding: 8px;
+  flex-shrink: 0;
+}
+:where(button.danger) {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+:where(input),
+:where(select) {
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  min-width: 0;
+}
+:where(input[type="checkbox"]) {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: var(--accent);
+}
+:where(button:focus-visible),
+:where(input:focus-visible),
+:where(select:focus-visible),
+:where(a:focus-visible),
+:where(summary:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+:where(h1),
+:where(h2),
+:where(h3),
+:where(p) {
+  margin: 0;
+}
+:where(h1) {
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+  font-weight: 650;
+}
+:where(h2) {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 650;
+}
+:where(h3) {
+  font-size: 14px;
+  font-weight: 650;
+}
+:where(a) {
+  color: var(--accent-text);
+  text-underline-offset: 3px;
+}
+:where(.muted),
+:where(.notice) {
+  color: var(--muted);
+}
+:where(.notice) {
+  font-size: 12px;
+}
+:where(.icon) {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+:where(.visually-hidden) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+:where([hidden]) {
+  display: none !important;
+}
+:where(.skip-link) {
+  position: fixed;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  background: var(--surface);
+  padding: 12px;
+}
+:where(.skip-link:focus) {
+  top: 12px;
+}
+:where(.brand-mark) {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 750;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+:where(.badge) {
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+:where(progress) {
+  height: 6px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+:where(progress)::-webkit-progress-bar {
+  background: var(--surface-2);
+  border-radius: 6px;
+}
+:where(progress)::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 6px;
+}
+:where(dialog) {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 0;
+  max-height: calc(100dvh - 40px);
+}
+:where(dialog)::backdrop {
+  background: #080e1cb3;
+}
+:where(dialog header),
+:where(dialog footer) {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+:where(dialog footer) {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+:where(.dialog-body) {
+  padding: 22px;
+}
+:where(.field) {
+  display: grid;
+  gap: 7px;
+}
+:where(.field label) {
+  font-size: 12px;
+  font-weight: 600;
+}
+:where(.field input),
+:where(.field select) {
+  width: 100%;
+}
+:where(.controls) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+:where(.empty-state) {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+  color: var(--muted);
+  padding: 48px 20px;
+  min-height: 260px;
+}
+:where(.empty-state .icon) {
+  width: 36px;
+  height: 36px;
+}
+:where(.toast) {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  background: var(--text);
+  color: var(--surface);
+  padding: 11px 18px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  max-width: calc(100% - 32px);
+}
+:where([data-motion="off"] *),
+:where([data-motion="off"] *)::before {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(*),
+  :where(*)::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (pointer: coarse) {
+  :where(:root) {
+    --control: 44px;
+  }
+  :where(button.icon-button) {
+    width: 44px;
+  }
+}

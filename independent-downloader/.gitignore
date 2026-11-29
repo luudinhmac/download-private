@@ -1,0 +1,7 @@
+node_modules/
+.wxt/
+.output/
+.cache/
+test-results/
+test-results-preview-streaming/
+playwright-report/

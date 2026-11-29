@@ -1,0 +1,10 @@
+# Reference extension and reverse-engineering artifacts
+1.4.6_0/
+analysis/
+analyst.md
+floorplan/
+
+# Tooling and generated caches/profiles
+.archify/
+.playwright-mcp/
+independent-downloader/.taste-skill/

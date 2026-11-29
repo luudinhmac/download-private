@@ -1,0 +1,11 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2023", "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext", "moduleResolution": "Bundler", "strict": true,
+    "noUncheckedIndexedAccess": true, "exactOptionalPropertyTypes": true,
+    "erasableSyntaxOnly": true, "rewriteRelativeImportExtensions": true,
+    "noEmit": true, "types": ["node", "vite/client"], "skipLibCheck": true
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "*.ts", ".wxt/**/*.d.ts"]
+}
